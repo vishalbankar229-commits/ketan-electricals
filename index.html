@@ -123,7 +123,7 @@
             <input type="text" id="timeOtherText" class="other-input" placeholder="तुमची सोयीची वेळ लिहा...">
         </div>
 
-        <button class="btn-whatsapp" id="submitBtn" onclick="submitBooking()">
+        <button type="button" class="btn-whatsapp" id="submitBtn" onclick="submitBooking()">
             📲 ऑर्डर बुक करा (Sheet + WhatsApp)
         </button>
 
@@ -138,8 +138,7 @@
 </div>
 
 <script>
-    // खालील कोट्समध्ये पायरी २ मधील Google Apps Script ची लिंक टाका
-    const SCRIPT_URL = "तुमची_GOOGLE_SCRIPT_URL_येथे_पेस्ट_करा";
+    const SCRIPT_URL = "https://google.com";
 
     function submitBooking() {
         var name = document.getElementById("custName").value.trim();
@@ -161,9 +160,9 @@
             mainCat = catOther ? "इतर: " + catOther : "इतर";
         }
 
-        var selectedWorks = [];
+        var selectedWorks = new Array();
         var checkboxes = document.querySelectorAll('input[name="workList"]:checked');
-        checkboxes.forEach((cb) => {
+        checkboxes.forEach(function(cb) {
             if (cb.value === "Other") {
                 var wOther = document.getElementById("workOtherText").value.trim();
                 selectedWorks.push(wOther ? "इतर: " + wOther : "इतर काम");
@@ -197,42 +196,37 @@
             timeSlot: timeSlot
         };
 
-        var message = "*⚡ केतन इलेक्ट्रिकल्स आणि इन्व्हर्टर्स ⚡*%0A" +
-                      "*नवीन सर्व्हिस बुकिंग तपशील:*%0A%0A" +
-                      "*1. नाव:* " + formData.name + "%0A" +
-                      "*2. मोबाईल:* " + formData.phone + "%0A" +
-                      "*3. पत्ता:* " + formData.address + "%0A" +
-                      "*4. कामाचा मुख्य प्रकार:* " + formData.mainCat + "%0A" +
-                      "*5. नेमके काम:* " + formData.worksText + "%0A" +
-                      "*6. थोडक्यात वर्णन:* " + formData.details + "%0A" +
-                      "*7. फोटो / व्हिडिओ:* " + formData.mediaNote + "%0A" +
-                      "*8. तारीख:* " + formData.dateText + "%0A" +
+        var message = "*⚡ केतन इलेक्ट्रिकल्स आणि इन्व्हर्टर्स ⚡*\n" +
+                      "*नवीन सर्व्हिस बुकिंग तपशील:*\n\n" +
+                      "*1. नाव:* " + formData.name + "\n" +
+                      "*2. मोबाईल:* " + formData.phone + "\n" +
+                      "*3. पत्ता:* " + formData.address + "\n" +
+                      "*4. कामाचा मुख्य प्रकार:* " + formData.mainCat + "\n" +
+                      "*5. नेमके काम:* " + formData.worksText + "\n" +
+                      "*6. थोडक्यात वर्णन:* " + formData.details + "\n" +
+                      "*7. फोटो / व्हिडिओ:* " + formData.mediaNote + "\n" +
+                      "*8. तारीख:* " + formData.dateText + "\n" +
                       "*9. सोयीची वेळ:* " + formData.timeSlot;
 
-        var whatsappUrl = var whatsappUrl = "https://wa.me" + whatsappNumber + "?text=" + message;
+        var whatsappNumber = "917774914995";
+        var whatsappUrl = "https://whatsapp.com" + whatsappNumber + "&text=" + encodeURIComponent(message);
 
-        if (SCRIPT_URL === "https://script.google.com/macros/s/AKfycbzgNuBUplFl3x66KorBp_87P5LIjX81cqwdkzRN_hRmPDe_6V_jHRHCHDNNxqrXUxYH_w/exec" && SCRIPT_URL !== "") {
-            fetch(SCRIPT_URL, {
-                method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(formData)
-            })
-            .then(() => {
-                btn.disabled = false;
-                btn.innerText = "📲 ऑर्डर बुक करा (Sheet + WhatsApp)";
-                window.open(whatsappUrl, '_blank').focus();
-            })
-            .catch((error) => {
-                btn.disabled = false;
-                btn.innerText = "📲 ऑर्डर बुक करा (Sheet + WhatsApp)";
-                window.open(whatsappUrl, '_blank').focus();
-            });
-        } else {
+        fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(formData)
+        })
+        .then(function() {
             btn.disabled = false;
             btn.innerText = "📲 ऑर्डर बुक करा (Sheet + WhatsApp)";
-            window.open(whatsappUrl, '_blank').focus();
-        }
+            window.location.href = whatsappUrl;
+        })
+        .catch(function() {
+            btn.disabled = false;
+            btn.innerText = "📲 ऑर्डर बुक करा (Sheet + WhatsApp)";
+            window.location.href = whatsappUrl;
+        });
     }
 </script>
 
