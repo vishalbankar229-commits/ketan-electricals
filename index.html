@@ -209,9 +209,9 @@
                       "*8. तारीख:* " + formData.dateText + "%0A" +
                       "*9. सोयीची वेळ:* " + formData.timeSlot;
 
-        var whatsappUrl = "https://wa.me" + message;
+        var whatsappUrl = var whatsappUrl = "https://wa.me" + whatsappNumber + "?text=" + message;
 
-        if (SCRIPT_URL !== "https://script.google.com/macros/s/AKfycbzgNuBUplFl3x66KorBp_87P5LIjX81cqwdkzRN_hRmPDe_6V_jHRHCHDNNxqrXUxYH_w/exec" && SCRIPT_URL !== "") {
+        if (SCRIPT_URL === "https://script.google.com/macros/s/AKfycbzgNuBUplFl3x66KorBp_87P5LIjX81cqwdkzRN_hRmPDe_6V_jHRHCHDNNxqrXUxYH_w/exec" && SCRIPT_URL !== "") {
             fetch(SCRIPT_URL, {
                 method: "POST",
                 mode: "no-cors",
